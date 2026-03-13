@@ -3,24 +3,29 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 
-export function Feed({ nomePerfil, fotoPerfil, imagem, legenda }) {
+export function Feed({ nomePerfil, fotoPerfil, imagem, legenda, qtdSends, qtdLikes, qtdComments }) {
     return (
-        <SafeAreaView> 
+        <SafeAreaView style={styles.container}> 
               <View style={styles.nomePerfil}>
                 <Image source={{ uri: fotoPerfil }} style={styles.imagemPerfil} />
                 <Text style={styles.nomePerfilText}>{nomePerfil}</Text>
-                <Ionicons name="ellipsis-horizontal" size={32} color="black" style={styles.nomePerfilText} />
+                <Ionicons name="ellipsis-horizontal" size={32} color="black" style={styles.dots} />
               </View>
-              <View>
-            <Image source={{ uri: imagem }} style={styles.imagem} />
-          </View>
+            <View>
+              <Image source={{ uri: imagem }} style={styles.imagem} />
+            </View>
           <View style={styles.botoesPost}>
             <Ionicons name="heart-outline" size={32} color="black" style={styles.botao} />
+            <Text style={styles.label}>{qtdLikes}</Text>
             <Ionicons name="chatbubble-outline" size={32} color="black" style={styles.botao} />
+            <Text style={styles.label}>{qtdComments}</Text>
             <Ionicons name="send-outline" size={32} color="black" style={styles.botao} />
+            <Text style={styles.label}>{qtdSends}</Text>
+            <Ionicons name="bookmark-outline" size={32} color="black" style={styles.dots} />
           </View>
           <View style={styles.legenda}>
-            <Text>{nomePerfil}      {legenda}</Text>
+            <Text style={{fontWeight: "bold"}}>{nomePerfil}</Text>
+            <Text>{legenda}</Text>
           </View>
         </SafeAreaView>
     );
@@ -28,6 +33,11 @@ export function Feed({ nomePerfil, fotoPerfil, imagem, legenda }) {
 
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  
+  
   nomePerfil: {
     flexDirection: 'row',
     padding: 5,
@@ -35,8 +45,10 @@ const styles = StyleSheet.create({
   },
 
   nomePerfilText: {
-    marginLeft: 10,
-    paddingTop: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 10,
+    fontWeight: 'bold'
   },
 
   imagemPerfil: {
@@ -47,11 +59,12 @@ const styles = StyleSheet.create({
 
   imagem: {
     width: `100%`,
-    height: 500
+    height: 450
   },
 
   botoesPost: {
     flexDirection: 'row',
+    alignItems: 'center',
   },
   
   botao: {
@@ -59,7 +72,16 @@ const styles = StyleSheet.create({
   },
 
   legenda: {
-    marginTop: 10,
-    padding: 10
+    padding: 10,
+  },
+
+  label: {
+    marginLeft: -5,
+    fontWeight: 'bold',
+    fontSize: 16
+  },
+
+  dots: {
+    marginLeft: 'auto',
   }
 }); 
